@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Testing Page</title>
+</head>
+<body>
+
+    <h1>Bug Bounty Testing Page</h1>
+
+    <!-- Simple Input (XSS Test) -->
+    <h3>Reflected Input Test</h3>
+    <form method="GET">
+        <input type="text" name="q" placeholder="Enter test payload">
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="output"></p>
+
+    <!-- API Call Example -->
+    <h3>API Fetch Test</h3>
+    <button onclick="callAPI()">Call API</button>
+
+    <pre id="apiResponse"></pre>
+
+    <script>
+        // Reflect query parameter (for testing)
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get("q");
+
+        if (q) {
+            document.getElementById("output").innerHTML = q;
+        }
+
+        // Example API call
+        function callAPI() {
+            fetch("/api/v1/users")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("apiResponse").textContent = data;
+                })
+                .catch(err => console.error(err));
+        }
+    </script>
+
+</body>
+</html>
